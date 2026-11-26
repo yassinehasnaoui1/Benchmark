@@ -1,0 +1,15 @@
+node_modules
+npm-debug.log
+.env
+*.md
+vendor
+composer.json
+composer.lock
+docker-entrypoint.sh
+php-custom.ini
+src/Controllers
+src/Helpers
+src/Models
+src/config.php
+views/**/*.php
+public/index.php

@@ -1,0 +1,43 @@
+<%- include('../partials/head') %>
+<%- include('../partials/navbar') %>
+<%- include('../partials/flash') %>
+
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-sm-10 col-md-7 col-lg-5">
+      <div class="card shadow-sm border-0">
+        <div class="card-body p-4 p-md-5">
+          <div class="text-center mb-4">
+            <div class="bg-success bg-opacity-10 rounded-circle d-inline-flex p-3 mb-3">
+              <i class="bi bi-envelope-check fs-3 text-success"></i>
+            </div>
+            <h4 class="fw-bold mb-1">Check Your Email</h4>
+            <p class="text-secondary small">We sent a 6-digit verification code to your registered email address. Enter it below.</p>
+          </div>
+
+          <div id="formAlert" class="alert d-none" role="alert"></div>
+
+          <form id="otpForm">
+            <div class="mb-4">
+              <label class="form-label small fw-semibold">Verification Code</label>
+              <input type="text" class="form-control form-control-lg text-center fw-bold"
+                     name="otp" placeholder="000000" maxlength="6"
+                     autocomplete="one-time-code" inputmode="numeric" required
+                     style="font-size:1.5rem;letter-spacing:.5rem">
+              <div class="form-text text-center">The code expires in 10 minutes.</div>
+            </div>
+            <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold" id="otpBtn">Verify Code</button>
+          </form>
+
+          <div class="text-center mt-3">
+            <a href="/auth/forgot-password" class="small text-secondary text-decoration-none">
+              <i class="bi bi-arrow-left me-1"></i>Didn't receive it? Start over
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/scripts') %>

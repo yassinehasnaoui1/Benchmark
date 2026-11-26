@@ -1,0 +1,108 @@
+<%- include('../partials/head') %>
+<%- include('../partials/navbar') %>
+<%- include('../partials/flash') %>
+
+<div class="container py-4">
+  <div class="d-flex align-items-center justify-content-between mb-4">
+    <div>
+      <a href="/orders" class="text-decoration-none text-muted small"><i class="bi bi-arrow-left me-1"></i>All Orders</a>
+      <h1 class="h4 fw-bold mb-0 mt-1">Order #<%= order.id %></h1>
+    </div>
+    <% const statusClass = {pending:'warning',confirmed:'info',shipped:'primary',completed:'success',cancelled:'secondary',refunded:'danger'}[order.status] || 'secondary' %>
+    <div class="d-flex align-items-center gap-2">
+      <span class="badge bg-<%= statusClass %> fs-6 text-capitalize"><%= order.status %></span>
+      <a href="/orders/<%= order.id %>/invoice" target="_blank" class="btn btn-sm btn-outline-secondary">
+        <i class="bi bi-file-earmark-text me-1"></i>Invoice
+      </a>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-lg-8">
+      <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body">
+          <h6 class="fw-bold mb-3">Order Items</h6>
+          <% items.forEach(function(item) { %>
+          <div class="d-flex align-items-center gap-3 mb-3 pb-3 border-bottom last-no-border">
+            <% if (item.slug) { %>
+              <a href="/products/<%= item.slug %>"><img src="#" class="rounded" style="width:60px;height:60px;object-fit:cover" alt="<%= item.product_name %>"></a>
+            <% } else { %>
+              <div class="rounded bg-light d-flex align-items-center justify-content-center" style="width:60px;height:60px"><i class="bi bi-box text-muted"></i></div>
+            <% } %>
+            <div class="flex-grow-1">
+              <div class="fw-semibold small"><%= item.product_name %></div>
+              <div class="text-muted" style="font-size:.75rem">Qty: <%= item.quantity %> × $<%= parseFloat(item.unit_price).toFixed(2) %></div>
+            </div>
+            <div class="fw-bold text-primary">$<%= (item.quantity * parseFloat(item.unit_price)).toFixed(2) %></div>
+          </div>
+          <% }) %>
+          <div class="text-end mt-2">
+            <div class="text-muted small mb-1">Subtotal: $<%= parseFloat(order.subtotal || order.total_amount).toFixed(2) %></div>
+            <% if (order.discount_amount && parseFloat(order.discount_amount) > 0) { %>
+              <div class="text-success small mb-1">Discount: -$<%= parseFloat(order.discount_amount).toFixed(2) %></div>
+            <% } %>
+            <div class="text-muted small mb-1">Shipping: <%= order.shipping_fee && parseFloat(order.shipping_fee) > 0 ? '$' + parseFloat(order.shipping_fee).toFixed(2) : 'Free' %></div>
+            <div class="fw-bold fs-5 text-primary">Total: $<%= parseFloat(order.total_amount).toFixed(2) %></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="orderActionAlert" class="alert d-none mt-3" role="alert"></div>
+      <div class="d-flex gap-2 mt-3">
+        <% if (['pending','confirmed'].includes(order.status)) { %>
+        <button class="btn btn-outline-danger btn-sm" id="cancelOrderBtn" data-id="<%= order.id %>">
+          <i class="bi bi-x-circle me-1"></i>Cancel Order
+        </button>
+        <% } %>
+        <% if (order.status === 'completed') { %>
+        <button class="btn btn-outline-secondary btn-sm" id="refundBtn" data-id="<%= order.id %>">
+          <i class="bi bi-arrow-counterclockwise me-1"></i>Request Refund
+        </button>
+        <% } %>
+      </div>
+    </div>
+
+    <div class="col-lg-4">
+      <div class="card border-0 shadow-sm mb-3">
+        <div class="card-body">
+          <h6 class="fw-bold mb-3">Shipping Details</h6>
+          <div class="text-muted small">
+            <div class="fw-semibold text-dark mb-1"><%= order.shipping_name %></div>
+            <div><%= order.shipping_address %></div>
+            <div><%= order.shipping_city %></div>
+            <% if (order.shipping_phone) { %><div><%= order.shipping_phone %></div><% } %>
+          </div>
+        </div>
+      </div>
+      <div class="card border-0 shadow-sm mb-3">
+        <div class="card-body">
+          <h6 class="fw-bold mb-3">Payment</h6>
+          <div class="d-flex align-items-center gap-2 text-muted small">
+            <i class="bi bi-<%= order.payment_method === 'cod' ? 'cash-stack' : 'bank' %> text-primary"></i>
+            <span class="text-capitalize"><%= (order.payment_method || 'cod').replace('_',' ') %></span>
+          </div>
+        </div>
+      </div>
+      <div class="card border-0 shadow-sm mb-3">
+        <div class="card-body">
+          <h6 class="fw-bold mb-3">Order Info</h6>
+          <div class="text-muted small">
+            <div class="d-flex justify-content-between mb-1"><span>Order ID</span><span>#<%= order.id %></span></div>
+            <div class="d-flex justify-content-between mb-1"><span>Date</span><span><%= new Date(order.created_at).toLocaleDateString() %></span></div>
+          </div>
+        </div>
+      </div>
+      <% if (order.notes) { %>
+      <div class="card border-0 shadow-sm">
+        <div class="card-body">
+          <h6 class="fw-bold mb-2">Delivery Note</h6>
+          <p class="text-muted small mb-0"><%= order.notes %></p>
+        </div>
+      </div>
+      <% } %>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>
+<%- include('../partials/scripts') %>

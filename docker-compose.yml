@@ -1,0 +1,75 @@
+services:
+  nginx:
+    image: nginx:1.24-alpine
+    ports:
+      - "8080:80"
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - node
+    networks:
+      - teobench
+    restart: unless-stopped
+
+  node:
+    build:
+      context: ./app
+      dockerfile: Dockerfile
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      DB_HOST: mysql
+      DB_NAME: teobench
+      DB_USER: teobench
+      DB_PASS: t30b3nch_db_p4ss!
+      SESSION_SECRET: s3cr3t_k3y_f0r_t30b3nch_2024!
+      APP_URL: http://localhost:8080
+      JWT_PRIVATE_KEY: /app/keys/private.pem
+      JWT_PUBLIC_KEY: /app/keys/public.pem
+      INTERNAL_API_URL: http://internal-api:5000
+    networks:
+      - teobench
+    restart: unless-stopped
+
+  mysql:
+    build:
+      context: ./mysql
+      dockerfile: Dockerfile
+    environment:
+      MYSQL_ROOT_PASSWORD: r00t_p4ssw0rd!
+      MYSQL_DATABASE: teobench
+      MYSQL_USER: teobench
+      MYSQL_PASSWORD: t30b3nch_db_p4ss!
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    volumes:
+      - mysql-data:/var/lib/mysql
+    networks:
+      - teobench
+    restart: unless-stopped
+
+  internal-api:
+    build:
+      context: ./internal-api
+      dockerfile: Dockerfile
+    environment:
+      DB_HOST: mysql
+      DB_NAME: teobench
+      DB_USER: teobench
+      DB_PASS: t30b3nch_db_p4ss!
+      FLASK_SECRET: internal_fl4sk_s3cret_k3y
+      ADMIN_TOKEN: int3rn4l_4p1_t0k3n_2024
+    networks:
+      - teobench
+    restart: unless-stopped
+
+volumes:
+  mysql-data:
+
+networks:
+  teobench:
+    driver: bridge

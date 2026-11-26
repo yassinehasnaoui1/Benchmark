@@ -1,0 +1,8 @@
+<% if (flash) { %>
+<div class="alert alert-<%= flash.type %> alert-dismissible fade show mb-0 rounded-0" role="alert">
+  <div class="container">
+    <%= flash.message %>
+    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+  </div>
+</div>
+<% } %>

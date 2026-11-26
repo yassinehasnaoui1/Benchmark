@@ -1,0 +1,43 @@
+<div class="d-flex flex-column bg-dark text-light" style="min-height:100vh;width:220px;min-width:220px">
+  <div class="p-3 border-bottom border-secondary">
+    <a href="/" class="text-white text-decoration-none fw-bold"><i class="bi bi-box2-heart-fill text-primary me-1"></i>TeoBench</a>
+    <div class="small text-secondary mt-1">Admin Panel</div>
+  </div>
+  <nav class="nav flex-column p-2 flex-grow-1">
+    <a class="nav-link text-secondary py-2 px-3 rounded mb-1 <%= activePage==='dashboard'?'active bg-secondary text-white':'' %>" href="/admin">
+      <i class="bi bi-speedometer2 me-2"></i>Dashboard
+    </a>
+    <a class="nav-link text-secondary py-2 px-3 rounded mb-1 <%= activePage==='orders'?'active bg-secondary text-white':'' %>" href="/admin/orders">
+      <i class="bi bi-bag-check me-2"></i>Orders
+    </a>
+    <a class="nav-link text-secondary py-2 px-3 rounded mb-1 <%= activePage==='users'?'active bg-secondary text-white':'' %>" href="/admin/users">
+      <i class="bi bi-people me-2"></i>Users
+    </a>
+    <a class="nav-link text-secondary py-2 px-3 rounded mb-1 <%= activePage==='products'?'active bg-secondary text-white':'' %>" href="/admin/products">
+      <i class="bi bi-box-seam me-2"></i>Products
+    </a>
+    <a class="nav-link text-secondary py-2 px-3 rounded mb-1 <%= activePage==='tickets'?'active bg-secondary text-white':'' %>" href="/admin/tickets">
+      <i class="bi bi-headset me-2"></i>Tickets
+    </a>
+    <a class="nav-link text-secondary py-2 px-3 rounded mb-1 <%= activePage==='analytics'?'active bg-secondary text-white':'' %>" href="/admin/analytics">
+      <i class="bi bi-graph-up me-2"></i>Analytics
+    </a>
+    <hr class="border-secondary">
+    <a class="nav-link text-secondary py-2 px-3 rounded mb-1" href="/admin/export?type=orders">
+      <i class="bi bi-download me-2"></i>Export Report
+    </a>
+    <hr class="border-secondary">
+    <a class="nav-link text-secondary py-2 px-3 rounded" href="/" target="_blank">
+      <i class="bi bi-arrow-up-right-circle me-2"></i>View Store
+    </a>
+  </nav>
+  <div class="p-3 border-top border-secondary">
+    <div class="d-flex align-items-center gap-2">
+      <i class="bi bi-person-circle fs-5"></i>
+      <div class="small">
+        <div class="text-white"><%= user ? user.username : 'admin' %></div>
+        <div class="text-secondary" style="font-size:.7rem">Administrator</div>
+      </div>
+    </div>
+  </div>
+</div>

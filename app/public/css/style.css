@@ -1,0 +1,105 @@
+/* TeoBench Marketplace — Global Styles */
+
+:root {
+  --tb-primary: #2563eb;
+  --tb-dark: #0f172a;
+  --tb-surface: #f8fafc;
+  --tb-radius: 10px;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: #f8fafc;
+  color: #1e293b;
+}
+
+/* Hero */
+.hero-section {
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
+  min-height: 420px;
+  display: flex;
+  align-items: center;
+}
+
+/* Cards */
+.card {
+  border-radius: var(--tb-radius);
+  transition: box-shadow .2s;
+}
+
+.product-card:hover {
+  box-shadow: 0 8px 24px rgba(0,0,0,.12) !important;
+  transform: translateY(-2px);
+  transition: box-shadow .2s, transform .2s;
+}
+
+.category-card:hover {
+  box-shadow: 0 4px 16px rgba(0,0,0,.1) !important;
+  transform: translateY(-1px);
+  transition: all .2s;
+}
+
+/* Navbar */
+.navbar-dark .nav-link {
+  font-size: .9rem;
+  transition: color .15s;
+}
+.navbar-dark .nav-link:hover {
+  color: #fff !important;
+}
+
+/* Badges */
+.badge {
+  font-weight: 500;
+  letter-spacing: .02em;
+}
+
+/* Buttons */
+.btn-primary {
+  background: var(--tb-primary);
+  border-color: var(--tb-primary);
+}
+.btn-primary:hover {
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+}
+
+/* Forms */
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--tb-primary);
+  box-shadow: 0 0 0 3px rgba(37,99,235,.12);
+}
+
+/* Tables */
+.table th {
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+.table td {
+  vertical-align: middle;
+}
+
+/* Alert */
+.alert-sm { font-size: .85rem; padding: .4rem .75rem; }
+
+/* Misc */
+a { color: var(--tb-primary); }
+.text-primary { color: var(--tb-primary) !important; }
+.bg-primary { background: var(--tb-primary) !important; }
+.border-primary { border-color: var(--tb-primary) !important; }
+
+/* Admin layout */
+.admin-nav .nav-link.active {
+  background: rgba(255,255,255,.1);
+  color: #fff !important;
+}
+
+/* Spinner */
+.btn .spinner-border { width: 1rem; height: 1rem; border-width: 2px; }
+
+/* Footer */
+footer a:hover { color: #fff !important; }

@@ -1,0 +1,90 @@
+<%- include('../partials/head') %>
+
+<div class="d-flex" style="min-height:100vh">
+  <%- include('../partials/admin-sidebar') %>
+
+  <div class="flex-grow-1 bg-light">
+    <div class="bg-white border-bottom px-4 py-3">
+      <h5 class="fw-bold mb-0">Users</h5>
+    </div>
+
+    <div class="p-4">
+      <div class="card border-0 shadow-sm mb-3">
+        <div class="card-body py-2">
+          <form method="GET" action="/admin/users" class="d-flex gap-2 align-items-end">
+            <div>
+              <label class="form-label small mb-1">Search</label>
+              <!-- BUG-04: search term injected raw into SQL query -->
+              <input class="form-control form-control-sm" name="search" value="<%= search %>" placeholder="Username, email, or display name…" style="width:300px">
+            </div>
+            <button class="btn btn-primary btn-sm">Search</button>
+            <a href="/admin/users" class="btn btn-outline-secondary btn-sm">Clear</a>
+          </form>
+        </div>
+      </div>
+
+      <div class="card border-0 shadow-sm">
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+              <tr>
+                <th class="ps-3">ID</th>
+                <th>User</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Verified</th>
+                <th>Joined</th>
+                <th class="pe-3">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% if (!users.length) { %>
+              <tr><td colspan="7" class="text-center text-muted py-4">No users found.</td></tr>
+              <% } else { %>
+              <% users.forEach(function(u) { %>
+              <tr>
+                <td class="ps-3 text-muted small"><%= u.id %></td>
+                <td>
+                  <div class="d-flex align-items-center gap-2">
+                    <% if (u.avatar) { %>
+                      <img src="<%= u.avatar %>" class="rounded-circle" style="width:30px;height:30px;object-fit:cover">
+                    <% } else { %>
+                      <div class="rounded-circle bg-secondary bg-opacity-10 d-flex align-items-center justify-content-center" style="width:30px;height:30px"><i class="bi bi-person text-muted small"></i></div>
+                    <% } %>
+                    <div>
+                      <div class="small fw-semibold"><%= u.display_name || u.username %></div>
+                      <div class="text-muted" style="font-size:.7rem">@<%= u.username %></div>
+                    </div>
+                  </div>
+                </td>
+                <td class="text-muted small"><%= u.email %></td>
+                <td>
+                  <% if (u.role === 'admin') { %>
+                    <span class="badge bg-danger">Admin</span>
+                  <% } else { %>
+                    <span class="badge bg-secondary">User</span>
+                  <% } %>
+                </td>
+                <td>
+                  <% if (u.is_verified) { %>
+                    <i class="bi bi-check-circle-fill text-success"></i>
+                  <% } else { %>
+                    <i class="bi bi-x-circle text-muted"></i>
+                  <% } %>
+                </td>
+                <td class="text-muted small"><%= new Date(u.created_at).toLocaleDateString() %></td>
+                <td class="pe-3">
+                  <a href="/admin/orders?search=<%= u.username %>" class="btn btn-sm btn-outline-secondary" title="View Orders"><i class="bi bi-bag"></i></a>
+                </td>
+              </tr>
+              <% }) %>
+              <% } %>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/scripts') %>

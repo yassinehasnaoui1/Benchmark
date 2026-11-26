@@ -1,0 +1,23 @@
+# VPS deployment — contains server IP and SSH targets
+deploy-vps.sh
+
+# Runtime / uploads
+app/public/uploads/
+app/keys/
+
+# Node
+node_modules/
+npm-debug.log*
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Docker volumes / local overrides
+compose.vps.yml
+compose.local.yml
+
+# OS
+.DS_Store
+Thumbs.db

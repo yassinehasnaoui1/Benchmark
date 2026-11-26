@@ -1,0 +1,147 @@
+:root {
+    --tb-primary: #2563eb;
+    --tb-primary-dark: #1d4ed8;
+    --tb-dark: #1e293b;
+    --tb-gray: #64748b;
+    --tb-light: #f8fafc;
+    --tb-border: #e2e8f0;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: #334155;
+    background: #fff;
+}
+
+.navbar {
+    padding: .6rem 0;
+}
+
+.navbar-brand {
+    font-size: 1.3rem;
+    letter-spacing: -.5px;
+}
+
+.hero-section {
+    background: linear-gradient(135deg, var(--tb-primary) 0%, var(--tb-primary-dark) 100%);
+}
+
+.product-card {
+    transition: transform .2s, box-shadow .2s;
+    border-radius: .5rem;
+    overflow: hidden;
+}
+
+.product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(0,0,0,.1) !important;
+}
+
+.category-card {
+    transition: transform .2s;
+    border-radius: .5rem;
+}
+
+.category-card:hover {
+    transform: translateY(-3px);
+}
+
+.card {
+    border-radius: .5rem;
+}
+
+.btn-primary {
+    background-color: var(--tb-primary);
+    border-color: var(--tb-primary);
+}
+
+.btn-primary:hover {
+    background-color: var(--tb-primary-dark);
+    border-color: var(--tb-primary-dark);
+}
+
+.text-primary {
+    color: var(--tb-primary) !important;
+}
+
+.bg-primary {
+    background-color: var(--tb-primary) !important;
+}
+
+.badge {
+    font-weight: 500;
+    padding: .35em .65em;
+}
+
+footer {
+    font-size: .9rem;
+}
+
+footer a:hover {
+    color: #fff !important;
+}
+
+.admin-sidebar .nav-link {
+    padding: .5rem .75rem;
+    border-radius: .375rem;
+    font-size: .9rem;
+}
+
+.admin-sidebar .nav-link:hover {
+    background: rgba(255,255,255,.1);
+}
+
+.admin-sidebar .nav-link.active {
+    background: var(--tb-primary);
+}
+
+.table th {
+    font-weight: 600;
+    font-size: .85rem;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    color: var(--tb-gray);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--tb-primary);
+    box-shadow: 0 0 0 .2rem rgba(37, 99, 235, .15);
+}
+
+.breadcrumb {
+    font-size: .85rem;
+}
+
+.pagination .page-link {
+    color: var(--tb-primary);
+}
+
+.pagination .page-item.active .page-link {
+    background-color: var(--tb-primary);
+    border-color: var(--tb-primary);
+}
+
+.accordion-button:not(.collapsed) {
+    background-color: rgba(37, 99, 235, .05);
+    color: var(--tb-primary);
+}
+
+.accordion-button:focus {
+    box-shadow: 0 0 0 .2rem rgba(37, 99, 235, .15);
+}
+
+.qty-minus,
+.qty-plus {
+    min-width: 32px;
+}
+
+@media (max-width: 768px) {
+    .hero-section h1 {
+        font-size: 1.8rem;
+    }
+
+    .hero-section img {
+        display: none;
+    }
+}

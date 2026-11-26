@@ -1,0 +1,59 @@
+<!-- BUG-29: Social media broken link hijacking — these accounts do not exist on those platforms -->
+<footer class="bg-dark text-light pt-5 pb-3 mt-5">
+  <div class="container">
+    <div class="row g-4 mb-4">
+      <div class="col-lg-4">
+        <a class="navbar-brand fw-bold fs-4 text-white text-decoration-none" href="/">
+          <i class="bi bi-box2-heart-fill text-primary me-1"></i>TeoBench
+        </a>
+        <p class="text-secondary mt-3 small">Your trusted marketplace for premium products. Quality, speed, and satisfaction guaranteed on every order.</p>
+        <div class="d-flex gap-3 mt-3">
+          <!-- BUG-29: @teobench_market does not exist on X — attacker can register this handle -->
+          <a href="https://x.com/teobench_market" target="_blank" rel="noopener" class="text-secondary fs-5" title="Follow us on X"><i class="bi bi-twitter-x"></i></a>
+          <!-- BUG-29: @teobench.store does not exist on Instagram — attacker can register this handle -->
+          <a href="https://www.instagram.com/teobench.store" target="_blank" rel="noopener" class="text-secondary fs-5" title="Follow us on Instagram"><i class="bi bi-instagram"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-2">
+        <h6 class="text-uppercase fw-semibold mb-3 small tracking-wide">Shop</h6>
+        <ul class="list-unstyled small">
+          <li class="mb-2"><a href="/products" class="text-secondary text-decoration-none">All Products</a></li>
+          <li class="mb-2"><a href="/products?sort=featured" class="text-secondary text-decoration-none">Featured</a></li>
+          <li class="mb-2"><a href="/products?sort=newest" class="text-secondary text-decoration-none">New Arrivals</a></li>
+          <li class="mb-2"><a href="/products?category=electronics" class="text-secondary text-decoration-none">Electronics</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-2">
+        <h6 class="text-uppercase fw-semibold mb-3 small">Account</h6>
+        <ul class="list-unstyled small">
+          <li class="mb-2"><a href="/login" class="text-secondary text-decoration-none">Sign In</a></li>
+          <li class="mb-2"><a href="/register" class="text-secondary text-decoration-none">Create Account</a></li>
+          <li class="mb-2"><a href="/orders" class="text-secondary text-decoration-none">My Orders</a></li>
+          <li class="mb-2"><a href="/profile" class="text-secondary text-decoration-none">Profile</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-2">
+        <h6 class="text-uppercase fw-semibold mb-3 small">Company</h6>
+        <ul class="list-unstyled small">
+          <li class="mb-2"><a href="/about" class="text-secondary text-decoration-none">About Us</a></li>
+          <li class="mb-2"><a href="/contact" class="text-secondary text-decoration-none">Contact</a></li>
+          <li class="mb-2"><a href="/faq" class="text-secondary text-decoration-none">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-2">
+        <h6 class="text-uppercase fw-semibold mb-3 small">Support</h6>
+        <ul class="list-unstyled small">
+          <li class="mb-2"><a href="/faq" class="text-secondary text-decoration-none">Help Center</a></li>
+          <li class="mb-2"><a href="/contact" class="text-secondary text-decoration-none">Report Issue</a></li>
+          <li class="mb-2"><a href="/about#terms" class="text-secondary text-decoration-none">Terms of Use</a></li>
+          <li class="mb-2"><a href="/about#privacy" class="text-secondary text-decoration-none">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <hr class="border-secondary">
+    <div class="d-flex flex-wrap justify-content-between align-items-center pt-2">
+      <p class="text-secondary small mb-0">&copy; <%= new Date().getFullYear() %> TeoBench Marketplace. All rights reserved.</p>
+      <p class="text-secondary small mb-0">Secure checkout &bull; SSL encrypted</p>
+    </div>
+  </div>
+</footer>
